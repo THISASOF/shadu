@@ -91,6 +91,29 @@ python scripts/test_season.py     # verificación
 
 Nueva temporada: copiar un archivo de `seasons/`, ajustar fechas y textos (solo servicios reales, sin precios inventados).
 
+### Fechas de ajuste (recordatorios en Google Calendar)
+
+| Fecha | Acción |
+|---|---|
+| 01-nov | Entra grados y primera comunión |
+| 01-dic | Entra Navidad y Año Nuevo (incluye promo navideña) |
+| 16-dic | Sale grados y primera comunión |
+| 02-ene | Sale Navidad y Año Nuevo |
+
+### Pasos para publicar un ajuste
+
+```bash
+git checkout develop && git pull
+git checkout -b chore/season-YYYY-MM-DD
+python scripts/season.py && python scripts/test_season.py
+git commit -am "chore(seo): rotar contenido de temporada"
+git checkout develop && git merge --ff-only chore/season-YYYY-MM-DD
+git checkout main && git merge develop && git push origin main develop   # Coolify despliega
+curl -s https://shadu.co/ | grep -c 'id="temporada"'                   # 1 = temporada visible, 0 = sin temporada
+```
+
+Después: Search Console → Inspección de URL → `https://shadu.co/` → Solicitar indexación.
+
 ---
 
 ## Secciones de la landing
