@@ -15,3 +15,4 @@ Thumbs.db
 # Fuentes originales (no van al repo)
 Imagenes/
 logo/
+__pycache__/
