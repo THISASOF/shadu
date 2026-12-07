@@ -1,0 +1,7 @@
+scripts/
+seasons/
+README.md
+.env.example
+.git
+.gitignore
+Dockerfile

@@ -73,6 +73,49 @@ docker run -p 8080:80 shadu
 
 ---
 
+## Contenido de temporada
+
+Cada archivo en `seasons/` es una temporada con su ventana anual (`start=MM-DD end=MM-DD`) y tres partes: tarjeta de servicio, preguntas FAQ y texto para `llms.txt`. El script activa las temporadas vigentes, quita las vencidas y resincroniza el schema `FAQPage` con el FAQ visible.
+
+```bash
+python scripts/season.py          # hoy (o: python scripts/season.py 2026-11-15)
+python scripts/test_season.py     # verificación
+```
+
+**Correr antes de cada deploy y al inicio/fin de cada ventana** (el contenido no cambia solo: requiere commit + merge a `main`).
+
+| Temporada | Ventana | Fuente |
+|---|---|---|
+| Grados y primera comunión | 01-nov → 15-dic | Google Trends CO: pico fin nov – inicio dic cada año |
+| Navidad y Año Nuevo | 01-dic → 01-ene | Google Trends CO: pico mitad – fin dic |
+
+Nueva temporada: copiar un archivo de `seasons/`, ajustar fechas y textos (solo servicios reales, sin precios inventados).
+
+### Fechas de ajuste (recordatorios en Google Calendar)
+
+| Fecha | Acción |
+|---|---|
+| 01-nov | Entra grados y primera comunión |
+| 01-dic | Entra Navidad y Año Nuevo (incluye promo navideña) |
+| 16-dic | Sale grados y primera comunión |
+| 02-ene | Sale Navidad y Año Nuevo |
+
+### Pasos para publicar un ajuste
+
+```bash
+git checkout develop && git pull
+git checkout -b chore/season-YYYY-MM-DD
+python scripts/season.py && python scripts/test_season.py
+git commit -am "chore(seo): rotar contenido de temporada"
+git checkout develop && git merge --ff-only chore/season-YYYY-MM-DD
+git checkout main && git merge develop && git push origin main develop   # Coolify despliega
+curl -s https://shadu.co/ | grep -c 'id="temporada"'                   # 1 = temporada visible, 0 = sin temporada
+```
+
+Después: Search Console → Inspección de URL → `https://shadu.co/` → Solicitar indexación.
+
+---
+
 ## Secciones de la landing
 
 | Sección | Propósito |
@@ -86,7 +129,7 @@ docker run -p 8080:80 shadu
 | Promociones | Cards por día de semana (L-V) |
 | Proceso | 4 pasos de una visita |
 | Productos | Marcel France + Salerm |
-| FAQ | 7 preguntas AEO-optimizadas |
+| FAQ | 15 preguntas AEO-optimizadas (schema = visible) |
 | Contacto | Mapa + dirección + horarios |
 | Footer | Links + crédito thisa.cloud |
 
