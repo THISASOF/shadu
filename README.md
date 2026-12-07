@@ -86,7 +86,7 @@ docker run -p 8080:80 shadu
 | Promociones | Cards por día de semana (L-V) |
 | Proceso | 4 pasos de una visita |
 | Productos | Marcel France + Salerm |
-| FAQ | 7 preguntas AEO-optimizadas |
+| FAQ | 15 preguntas AEO-optimizadas (schema = visible) |
 | Contacto | Mapa + dirección + horarios |
 | Footer | Links + crédito thisa.cloud |
 
