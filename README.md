@@ -61,7 +61,7 @@ Ninguna — sitio estático sin variables de entorno.
 2. Build pack: **Dockerfile**
 3. Puerto expuesto: **80**
 4. Branch: `main`
-5. Auto-deploy: activar en push a `main`
+5. Deploy **manual**: Coolify → proyecto `shadu` → **Redeploy** (auto-deploy no está activo; requiere GitHub App/webhook)
 
 ### Docker local
 
@@ -108,7 +108,8 @@ git checkout -b chore/season-YYYY-MM-DD
 python scripts/season.py && python scripts/test_season.py
 git commit -am "chore(seo): rotar contenido de temporada"
 git checkout develop && git merge --ff-only chore/season-YYYY-MM-DD
-git checkout main && git merge develop && git push origin main develop   # Coolify despliega
+git checkout main && git merge develop && git push origin main develop
+# Coolify → shadu → Redeploy (no hay auto-deploy)
 curl -s https://shadu.co/ | grep -c 'id="temporada"'                   # 1 = temporada visible, 0 = sin temporada
 ```
 
