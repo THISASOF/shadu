@@ -73,6 +73,26 @@ docker run -p 8080:80 shadu
 
 ---
 
+## Contenido de temporada
+
+Cada archivo en `seasons/` es una temporada con su ventana anual (`start=MM-DD end=MM-DD`) y tres partes: tarjeta de servicio, preguntas FAQ y texto para `llms.txt`. El script activa las temporadas vigentes, quita las vencidas y resincroniza el schema `FAQPage` con el FAQ visible.
+
+```bash
+python scripts/season.py          # hoy (o: python scripts/season.py 2026-11-15)
+python scripts/test_season.py     # verificación
+```
+
+**Correr antes de cada deploy y al inicio/fin de cada ventana** (el contenido no cambia solo: requiere commit + merge a `main`).
+
+| Temporada | Ventana | Fuente |
+|---|---|---|
+| Grados y primera comunión | 01-nov → 15-dic | Google Trends CO: pico fin nov – inicio dic cada año |
+| Navidad y Año Nuevo | 01-dic → 01-ene | Google Trends CO: pico mitad – fin dic |
+
+Nueva temporada: copiar un archivo de `seasons/`, ajustar fechas y textos (solo servicios reales, sin precios inventados).
+
+---
+
 ## Secciones de la landing
 
 | Sección | Propósito |
