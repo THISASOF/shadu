@@ -57,7 +57,7 @@ def season_section(cards: str) -> str:
     <div class="section-header">
       <div style="display:flex;flex-direction:column;gap:16px">
         <p class="section-label">Esta temporada</p>
-        <h2 id="temporada-titulo" class="section-h">Peinados para tus fechas especiales</h2>
+        <h2 id="temporada-titulo" class="section-h">Para tus fechas especiales</h2>
       </div>
       <p class="section-lead">Agenda con anticipación para asegurar tu horario. Te damos la cotización por WhatsApp antes de tu cita.</p>
     </div>
